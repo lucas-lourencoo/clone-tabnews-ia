@@ -70,6 +70,10 @@ export default async function setup(project: TestProject) {
   const port = await findFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
 
+  // `next start` only reads .env.production, but the tests run against the
+  // local database configured for development.
+  process.loadEnvFile(".env.development");
+
   // Requires a production build in .next; `npm test` runs `next build` first.
   const server = spawn(
     "node_modules/.bin/next",

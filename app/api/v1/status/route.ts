@@ -13,10 +13,11 @@ export async function GET() {
   const maxConnectionsResult = await database.query<{
     max_connections: string;
   }>("SHOW max_connections;");
-  const openedConnectionsResult = await database.query<{ count: number }>({
-    text: "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname = $1;",
-    values: [process.env.POSTGRES_DB],
-  });
+  // current_database() works whether the connection came from DATABASE_URL
+  // or from the separate POSTGRES_* variables.
+  const openedConnectionsResult = await database.query<{ count: number }>(
+    "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname = current_database();",
+  );
 
   return Response.json({
     updated_at: updatedAt,

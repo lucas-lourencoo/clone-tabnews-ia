@@ -1,0 +1,8 @@
+# Arquivos de agentes e ferramentas, mantidos fora do projeto
+.agents
+.claude
+.playwright-mcp
+
+# Lockfiles gerados
+package-lock.json
+skills-lock.json

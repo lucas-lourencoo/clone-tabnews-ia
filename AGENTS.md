@@ -17,6 +17,17 @@ npm run build
 
 O `typegen` vem primeiro porque `LayoutProps` e `PageProps` são tipos globais, usados sem import e gerados em `.next/types`. Em um clone novo, o `tsc` sozinho falha por não encontrá-los.
 
+## Testes
+
+Toda rota, de página ou de API, precisa de um teste E2E em `tests/`, com o caminho espelhando a rota (por exemplo, `/api/v1/status` em `tests/api/v1/status.test.ts`). O teste faz requisições HTTP ao servidor de verdade, que acessa o banco de verdade: não use mocks do servidor nem do banco.
+
+O `npm test` gera um build de produção, sobe o servidor e roda o Vitest. O banco local precisa estar no ar antes:
+
+```bash
+docker compose -f infra/compose.yaml up -d --wait
+npm test
+```
+
 ## Convenções
 
 - Interface em português do Brasil.

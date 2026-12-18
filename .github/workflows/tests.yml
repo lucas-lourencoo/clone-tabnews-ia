@@ -26,4 +26,6 @@ jobs:
 
       - run: npm ci
 
+      - run: docker compose -f infra/compose.yaml up -d --wait
+
       - run: npm test

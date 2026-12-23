@@ -28,6 +28,14 @@ docker compose -f infra/compose.yaml up -d --wait
 npm test
 ```
 
+## Fluxo de trabalho
+
+Siga o GitHub Flow: toda mudança entra na `main` por uma branch e um pull request.
+
+1. Parta da `main` atualizada: `git switch main && git pull`, e só então `git switch -c <branch>`.
+2. Abra o PR para a `main`.
+3. Depois do merge, apague a branch remota e a local, e volte para a `main` atualizada. `gh pr merge --delete-branch` faz as duas exclusões.
+
 ## Convenções
 
 - Interface em português do Brasil.

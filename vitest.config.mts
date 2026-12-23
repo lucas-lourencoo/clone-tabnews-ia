@@ -5,5 +5,7 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     globalSetup: ["./tests/global-setup.ts"],
     testTimeout: 15_000,
+    // Fails any test that finishes without running an assertion.
+    expect: { requireAssertions: true },
   },
 });
